@@ -30,7 +30,7 @@ a{color:inherit}
 .mast .wrap{display:grid;grid-template-columns:1fr auto;align-items:end;padding-top:22px;padding-bottom:14px;gap:20px}
 .plate{font:800 84px/0.86 var(--cond);letter-spacing:-.02em;text-transform:uppercase;margin:0;display:flex;align-items:flex-start}
 .plate sup{font-size:.42em;line-height:1;color:var(--red);margin-left:4px;margin-top:2px}
-.plate .bar{display:inline-block;width:14px;height:.7em;background:var(--red);margin-right:14px;align-self:center}
+.plate .bar{display:inline-block;width:14px;height:.7em;background:linear-gradient(90deg,var(--d) 50%,var(--r) 50%);margin-right:14px;align-self:center}
 .mast .meta{text-align:right;font:600 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 .mast .meta b{color:var(--ink);font-weight:700}
 .secbar{border-bottom:3px solid var(--ink)}
