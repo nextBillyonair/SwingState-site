@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwingState — The 2026 midterms, called by seven models</title>
+<link rel="icon" href="favicon.png">
+<style>
+/*@styles*/
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="plate"><span class="bar"></span>SwingState</div>
+</div></header>
+
+<nav class="secbar"><div class="wrap">
+  <a href="#leaders">Leaderboard</a>
+  <a href="#house">House</a>
+  <a href="#states">Senate &amp; Gov</a>
+  <a href="#race">Individual Races</a>
+  <a href="#drift-s">Drift</a>
+  <a href="#sources">Sources</a>
+  <a href="#words">Word Map</a>
+  <a href="#yesno">Yes + No</a>
+  <a href="#score">Scorecard</a>
+  <a href="#authors">Authors</a>
+  <a href="https://github.com/nextBillyonair/SwingState/blob/main/SwingState.pdf" class="tm" target="_blank" rel="noopener">Paper</a>
+  <a href="https://github.com/nextBillyonair/SwingState#readme" class="tm" target="_blank" rel="noopener">GitHub</a>
+</div></nav>
+
+
+<div class="lead"><div class="wrap">
+  <div>
+    <h1>We analyzed the forecast of seven models on the 2026 midterms for weeks leading upto the election.</h1>
+    <p class="dek">Once a week for five weeks, every LLM gave us probabilties before searching, 
+      after searching, and once more after seeing the market price on 
+      <a href="https://polymarket.us/midterms" target="_blank">Polymarket</a>. <b>We got insight into their 
+      thinking process, biases, decisions, sources, and compared them against popular polls</b>.</p>
+    <div class="byline">
+  <a href="https://www.anthropic.com/claude" target="_blank">
+    <img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=64" alt="Anthropic">
+    Haiku
+  </a>
+  ·
+  <a href="https://www.anthropic.com/claude" target="_blank">
+    <img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=64" alt="Anthropic">
+    Sonnet
+  </a>
+  ·
+  <a href="https://www.anthropic.com/claude" target="_blank">
+    <img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=64" alt="Anthropic">
+    Opus
+  </a>
+  ·
+  <a href="https://openai.com" target="_blank">
+    <img src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt="OpenAI">
+    GPT-6 Luna
+  </a>
+  ·
+  <a href="https://openai.com" target="_blank">
+    <img src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt="OpenAI">
+    GPT-6.1 Sol
+  </a>
+  ·
+  <a href="https://gemini.google.com" target="_blank">
+    <img src="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=64" alt="Google Gemini">
+    Gemini Flash
+  </a>
+  ·
+  <a href="https://gemini.google.com" target="_blank">
+    <img src="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=64" alt="Google Gemini">
+    Gemini Pro
+  </a>
+</div>
+  </div>
+  <div class="facts">
+    <div><b>506</b><span>races</span></div>
+    <div><b>5</b><span>Weeks</span></div>
+    <div><b id="f-fc">—</b><span>LLM forecasts</span></div>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+<section class="s" id="leaders">
+  <div class="shead"><div><h2>Leaderboard</h2><p>Measures Brier Score * 100. Lower score is more accurate.</p></div><div class="aside">Click each tile for detailed information</div></div>
+  <div class="ctl">
+    <div class="g"><span class="gl">Week</span><div class="seg" id="lb-week"></div></div>
+  </div>
+  <div class="fig lbwrap"><table class="lbt" id="lb"></table></div>
+</section>
+
+<section class="s" id="house">
+  <div class="shead"><div><h2>U.S. House</h2><p>One dot per seat, sorted from safest Democrat on the left to safest Republican on the right. Hit play to run all five weeks.</p></div><div class="aside">Click each tile for detailed information</div></div>
+  <div class="ctl">
+    <div class="g"><span class="gl">Who</span><div class="seg" id="h-model"></div></div>
+  </div>
+  <div class="ctl" style="border-top:0;margin-top:-14px">
+    <div class="g"><span class="gl">Week</span><div class="seg" id="h-week"></div></div>
+    <div class="g"><span class="gl">Stage</span><div class="seg" id="h-step"></div></div>
+    <button class="btn" id="h-play">▶ Play</button>
+  </div>
+  <div class="fig hemi-wrap">
+    <div><svg id="hemi" viewBox="0 0 1000 540"></svg></div>
+    <div class="side">
+      <div><div class="tl">Leaning Democratic</div><div class="tally d" id="h-d">—</div></div>
+      <div><div class="tl">Leaning Republican</div><div class="tally r" id="h-r">—</div></div>
+      <div class="stateline" id="h-state"></div>
+      <div class="legend" style="margin-top:auto;flex-direction:column;align-items:flex-start;gap:8px"><span>D <span class="ramp"></span> R</span><span class="mu" style="color:var(--mute);text-transform:none;letter-spacing:0;font-weight:500">Chance the Democrat wins</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="states">
+  <div class="shead"><div><h2>Senate and Gubernatorial</h2><p>Each tile holds seven dots, one per model, on a line from sure Republican to sure Democrat. The black notch is the market.</p></div><div class="aside">Click each tile for detailed information</div></div>
+  <div class="ctl">
+    <div class="g"><span class="gl">Office</span><div class="seg" id="m-off"></div></div>
+    <div class="g"><span class="gl">Week</span><div class="seg" id="m-week"></div></div>
+    <div class="g"><span class="gl">Stage</span><div class="seg" id="m-step"></div></div>
+  </div>
+  <div class="fig" style="padding:14px"><svg id="tiles" viewBox="0 0 960 642"></svg></div>
+  <div class="cap"><span class="legend"><span>Tile color: seven-model average</span><span>D <span class="ramp" style="width:90px"></span> R</span><span><i style="background:var(--ink);width:3px"></i>Market</span></span><span>Corner letter: who won</span></div>
+</section>
+
+<section class="s" id="race">
+  <div class="shead"><div><h2>Individual Races</h2><p>The black line is the market, day by day. Each week, every model leaves a short stem: hollow before it searched, small dot after, solid after it saw the price.</p></div><div class="aside">Click each tile for detailed information</div></div>
+  <div class="ctl">
+    <div class="g"><span class="gl">Race</span><select id="r-sel"></select></div>
+    <button class="btn ghost" id="r-rand">Another close one</button>
+    <div class="g" style="margin-left:auto"><div class="seg" id="r-models"></div></div>
+  </div>
+  <div class="fig">
+    <div class="racehead"><div><div class="kick" id="r-kick" style="margin-bottom:6px">—</div><h3 id="r-title">—</h3></div><div id="r-chips"></div></div>
+    <svg id="rchart" viewBox="0 0 1000 400"></svg>
+    <div style="padding:0 18px 14px;overflow-x:auto"><table class="rtable" id="r-table"></table></div>
+  </div>
+</section>
+
+<section class="s" id="drift-s">
+  <div class="shead"><div><h2>Drift</h2><p>All seven models on every race, stacked by how likely they thought a Democrat was. Races Democrats won sit above the line, Republican wins below. Then watch it move.</p></div><div class="aside">Click each tile for detailed information</div></div>
+  <div class="ctl">
+    <div class="g"><span class="gl">Week</span><div class="seg" id="d-week"></div></div>
+    <div class="g"><span class="gl">Show</span><div class="seg" id="d-stage"></div></div>
+    <div class="g"><span class="gl">Races</span><div class="seg" id="d-set"></div></div>
+    <button class="btn" id="d-play">▶ Play</button>
+  </div>
+  <div class="fig"><canvas id="drift"></canvas></div>
+  <div class="cap"><span class="legend" id="d-legend"></span><span id="d-n"></span></div>
+</section>
+
+<section class="s" id="sources">
+  <div class="shead"><div><h2>Sources</h2><p>The 18 sites that came back most often in weekly searches, and how much of each model's reading they made up.</p></div><div class="aside">Click each tile for detailed information</div></div>
+  <div class="two">
+    <div class="fig" style="padding:10px"><svg id="domains" viewBox="0 0 640 640"></svg></div>
+    <div>
+      <div class="sub">How long the queries ran</div>
+      <svg id="ridge" viewBox="0 0 420 330" style="width:100%;height:auto;display:block"></svg>
+    </div>
+  </div>
+  <div class="sub" style="margin-top:28px">What they typed, and why</div>
+  <div class="ctl">
+    <div class="g"><span class="gl">Race</span><select id="y-sel"></select></div>
+    <div class="g"><span class="gl">Week</span><div class="seg" id="y-week"></div></div>
+  </div>
+  <div class="ctl" style="border-top:0;margin-top:-14px">
+    <div class="g"><span class="gl">Model</span><div class="seg" id="y-model"></div></div>
+  </div>
+  <div class="term why" id="why">
+    <div class="hd"><span>reasoning.log</span><span id="y-hd"></span></div>
+    <div class="whyq" id="y-q"></div>
+    <div class="whys" id="y-steps"><div class="whyload">loading reasoning…<span class="cur"></span></div></div>
+  </div>
+  <div class="cap"><span>The written reason each model gave with each number, and the query it ran that week.</span><span id="y-res"></span></div>
+</section>
+
+<section class="s" id="words">
+  <div class="shead"><div><h2>Word Map</h2><p>Studying word associations in model reasoning.</p></div><div class="aside">Click a word to read it in context</div></div>
+  <div class="ctl">
+    <div class="g"><span class="gl">Who</span><div class="seg" id="w-model"></div></div>
+  </div>
+  <div class="ctl" style="border-top:0;margin-top:-14px">
+    <div class="g"><span class="gl">Stage</span><div class="seg" id="w-step"></div></div>
+    <div class="g"><span class="gl">Show</span><div class="seg" id="w-kind"></div></div>
+    <div class="g wfind"><span class="gl">Find</span><input id="w-find" list="w-list" placeholder="wave, trump, or any word…" autocomplete="off" spellcheck="false"><datalist id="w-list"></datalist></div>
+  </div>
+  <div class="fig wmapw"><svg id="wmap" viewBox="0 0 1000 520"></svg></div>
+  <div class="cap"><span class="legend"><span>D <span class="ramp" style="width:90px"></span> R</span></span><span id="w-n"></span></div>
+  <div class="wtwo">
+    <div>
+      <div class="sub">Comparison</div>
+      <div class="fig" style="padding:6px 0"><svg id="wtug" viewBox="0 0 560 420"></svg></div>
+    </div>
+    <div>
+      <div class="sub">Word file</div>
+      <div class="wfile fig" id="wfile"></div>
+    </div>
+  </div>
+  <div class="sub">What they wrote</div>
+  <div class="term grep" id="wgrep">
+    <div class="gsum" id="wg-sum"></div>
+    <div id="wg-lines"><div class="whyload">loading reasoning…<span class="cur"></span></div></div>
+  </div>
+  <div class="sub wt-h">What they read</div>
+  <div class="ctl wt-ctl"><div class="g"><span class="gl">Week</span><div class="seg" id="w-week"></div></div></div>
+  <div class="term grep" id="wpages">
+    <div class="gsum" id="wt-sum"></div>
+    <div id="wt-lines"><div class="whyload">loading page titles…<span class="cur"></span></div></div>
+  </div>
+  <div class="cap"><span>Pages the models were shown whose titles contain the term. Many more pages mention it in their text; the full excerpts are in the dataset.</span></div>
+</section>
+
+<section class="s" id="yesno">
+  <div class="shead"><div><h2>Yes plus no</h2><p>Before any search, each contract was asked twice: will it happen, and will it not. The two answers should add to 100.</p></div><div class="aside">Click each tile for detailed information</div></div>
+  <div class="fig" style="padding:14px"><svg id="coh" viewBox="0 0 1000 500"></svg></div>
+</section>
+
+<section class="s" id="score">
+  <div class="shead"><div><h2>Scorecard</h2><p>Brier score, times 100, on races that have been called. Lower is better. Zero would be perfect; a coin flip on everything gets 25.</p></div><div class="aside">Click each tile for detailed information</div></div>
+  <div class="fig" style="padding:14px"><svg id="board" viewBox="0 0 1000 470"></svg></div>
+  <div class="cap"><span class="legend"><span><i style="background:#BDB6A6"></i>Before search</span><span><i style="background:#6E6A61"></i>After search</span><span><i style="background:var(--ink)"></i>After price</span><span><i style="background:var(--red);width:3px"></i>Market</span></span></div>
+  <div class="sub" style="margin-top:28px">Said vs. happened · Nov 3, after price</div>
+  <div class="fig" style="padding:14px"><svg id="calib" viewBox="0 0 1000 200"></svg></div>
+  <div class="cap"><span>Forecasts grouped in tenths. Dot size is how many races fell in each group. On the diagonal means it happened as often as they said.</span></div>
+</section>
+
+
+<section class="s" id="authors">
+  <div class="shead"><div><h2>Authors</h2><p><sup>*</sup>Equal advising.</p></div><div class="aside"></div></div>
+  <div class="team">
+    <div class="pc"><div class="mono-av">WW</div><div class="bd"><h3>William Watson</h3><div class="af">Carnegie Mellon University</div></div></div>
+    <div class="pc"><div class="mono-av">NC</div><div class="bd"><h3>Nicole Cho</h3><div class="af">Johns Hopkins University</div></div></div>
+    <div class="pc"><div class="mono-av">CH</div><div class="bd"><h3>Chip Huyen</h3><div class="af">Independent</div></div></div>
+    <div class="pc"><div class="mono-av">BJ</div><div class="bd"><h3>Brian Jabarian<sup>*</sup></h3><div class="af">Carnegie Mellon University</div></div></div>
+    <div class="pc"><div class="mono-av">NM</div><div class="bd"><h3>Niloofar Mirgreshallah<sup>*</sup></h3><div class="af">Carnegie Mellon University</div></div></div>
+  </div>
+  <div class="ack"><h4>Acknowledgements</h4>We thank <a href="https://exa.ai" target="_blank" rel="noopener">Exa</a> for supporting this work with search credits, and Shubhaankar Gupta for help preparing this website.</div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <div><div class="plate" style="margin-bottom:12px"><span class="bar" style="width:9px"></span>SwingState</div>Forecasts from seven models on 435 House, 35 Senate and 36 governor races, collected Oct 6, 12, 19, 26 and Nov 3, 2026. Read the <a href="https://github.com/nextBillyonair/SwingState/blob/main/SwingState.pdf" target="_blank" rel="noopener">paper</a>, and get the data and code from the <a href="https://github.com/nextBillyonair/SwingState#readme" target="_blank" rel="noopener">GitHub repository</a>.</div>
+  <div><h4>Outcomes</h4>Polymarket resolutions as of Dec 1, 2026. 3 races (LA-05, LA-06, MN-01) were still open and show as gray. CA-40 was Republican vs. Republican: it shows as a Republican seat, and the scores use its contract (Calvert vs. Kim), as in the paper. Cook Political Report ratings for grouping.</div>
+</div></footer>
+
+<div id="tip"></div>
+<script id="data" type="application/json">/*@data*/</script>
+<script id="words-data" type="application/json">/*@words*/</script>
+<script id="why-data" type="text/plain">/*@why*/</script>
+<script id="titles-src" type="text/plain">/*@titles*/</script>
+<script>
+/*@app*/
+</script>
+</body>
+</html>
