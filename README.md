@@ -8,7 +8,7 @@ Live at **https://nextbillyonair.github.io/SwingState-site/**. The paper and dat
 SwingState-site/
 ├── index.html          built: the site in one file
 ├── titles.js           built: page titles, loaded when the title search is used
-├── favicon.png
+├── favicon.png, favicon.svg, apple-touch-icon.png
 ├── src/                page markup, styles and charts
 ├── scripts/            extract*.py read the dataset and write generated/; build.py writes the two built files
 ├── generated/          the site's data, made from the dataset
@@ -38,7 +38,7 @@ Open `index.html` in a browser to check it, then commit the built files with the
 
 ## Host
 
-`.github/workflows/pages.yml` publishes `index.html`, `titles.js` and `favicon.png` to GitHub Pages on every push to `main` that changes them. It runs no build.
+`.github/workflows/pages.yml` publishes `index.html`, `titles.js` and the icons (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`) to GitHub Pages on every push to `main` that changes them. It runs no build.
 
 ## Notes
 

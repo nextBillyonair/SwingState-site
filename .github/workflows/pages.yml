@@ -5,7 +5,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ["index.html", "titles.js", "favicon.png", ".github/workflows/pages.yml"]
+    paths: ["index.html", "titles.js", "favicon.png", "favicon.svg", "apple-touch-icon.png", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       - name: Collect files
         run: |
           mkdir _site
-          cp index.html titles.js favicon.png _site/
+          cp index.html titles.js favicon.png favicon.svg apple-touch-icon.png _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
