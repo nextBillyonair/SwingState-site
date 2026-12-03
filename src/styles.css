@@ -310,3 +310,9 @@ footer .plate{font-size:40px}
 .ack h4{margin:0 0 6px;font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
 @media (max-width: 1000px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width: 560px){.team{grid-template-columns:1fr}}
+
+/* cite */
+.term.cite{min-height:0;padding:18px}
+.cite pre{margin:0;font:inherit;overflow-x:auto;white-space:pre}
+.cite button{all:unset;cursor:pointer;display:block;width:max-content;margin:0 0 12px auto;border:1px solid #8A867D;padding:5px 10px;font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.cite button:hover,.cite button:focus-visible{background:#E9E6DD;color:var(--ink)}

@@ -879,3 +879,13 @@ let openRace;
   });
   tx(cg, 1000, 196, 'SAID → · HAPPENED ↑ · % DEMOCRAT', { 'text-anchor': 'end', 'font-family': MONO, 'font-size': 9.5, fill: '#9A958A', 'letter-spacing': '.06em' });
 })();
+
+/* ───────── cite ───────── */
+(function () {
+  const b = document.getElementById('cite-copy'), t = document.getElementById('cite-bib');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(t.textContent); b.textContent = 'Copied'; }
+    catch (e) { getSelection().selectAllChildren(t); b.textContent = 'Selected'; }  // clipboard blocked: select it instead
+    setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+  });
+})();
