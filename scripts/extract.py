@@ -65,7 +65,7 @@ for row in ep.itertuples():
         MK[i, w] = pm(row.market_p_dem)
 
 # ---------------------------------------------------------------- daily market, P(Democrat)
-md = P("markets")
+md = P("polymarket")
 md = md[(md.kind == "daily") & md.race_id.isin(RI)]
 dates = pd.date_range("2026-09-06", "2026-11-02").strftime("%Y-%m-%d").tolist()
 DI = {d: i for i, d in enumerate(dates)}
