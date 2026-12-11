@@ -113,10 +113,20 @@ const H = { who: 0, w: 4, s: 2 };
   const seats = [];
   radii.forEach((r, k) => { const n = cnt[k]; for (let j = 0; j < n; j++) { const a = Math.PI * (1 - j / (n - 1)); seats.push({ x: CX + r * Math.cos(a), y: CY - r * Math.sin(a), a, r }); } });
   seats.sort((p, q) => (q.a - p.a) || (p.r - q.r));
-  const mid = seats[217];
-  el('line', { x1: CX + (R0 - 22) * Math.cos(mid.a), y1: CY - (R0 - 22) * Math.sin(mid.a), x2: CX + (R1 + 16) * Math.cos(mid.a), y2: CY - (R1 + 16) * Math.sin(mid.a), stroke: '#121315', 'stroke-width': 1, 'stroke-dasharray': '2 3' }, svg);
+  // Seats stay put: fixed order by Cook rating (Solid D left to Solid R right), then district.
+  // Only the colors change when the week, step or forecaster changes.
+  const COOK = ['Solid D', 'Likely D', 'Lean D', 'Toss Up', 'Lean R', 'Likely R', 'Solid R'];
+  const CLAB = ['SOLID D', 'LIKELY D', 'LEAN D', 'TOSS-UP', 'LEAN R', 'LIKELY R', 'SOLID R'];
+  const crank = i => { const c = COOK.indexOf(RACES[i][2]); return c < 0 ? 3 : c; };
+  const fixed = house.slice().sort((a, b) => crank(a) - crank(b) || (RACES[a][0] < RACES[b][0] ? -1 : 1));
+  const span = {};
+  fixed.forEach((i, k) => { const c = crank(i), a = seats[k].a; span[c] = span[c] ? [Math.min(span[c][0], a), Math.max(span[c][1], a)] : [a, a]; });
+  for (const c in span) {
+    const [lo, hi] = span[c], am = (lo + hi) / 2, rr = R1 + 22, lx = CX + rr * Math.cos(am), ly = CY - rr * Math.sin(am);
+    tx(svg, lx, ly + 3, CLAB[c], { 'text-anchor': 'middle', 'font-family': MONO, 'font-size': 10, 'font-weight': 700, fill: '#9A958A', 'letter-spacing': '.06em', transform: `rotate(${(90 - am * 180 / Math.PI).toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})` });
+    if (+c > 0) { const a = hi + .005; el('line', { x1: CX + (R0 - 10) * Math.cos(a), y1: CY - (R0 - 10) * Math.sin(a), x2: CX + (R1 + 12) * Math.cos(a), y2: CY - (R1 + 12) * Math.sin(a), stroke: '#D7D1C3', 'stroke-width': 1 }, svg); }
+  }
   const g = el('g', {}, svg);
-  const stable = {}; house.forEach(i => stable[i] = avg(i, 4, 2));
   const dots = {};
   house.forEach(i => {
     const c = el('circle', { r: rad, cx: 0, cy: 0, class: 'seat', stroke: '#FBFAF6', 'stroke-width': 1.2, fill: '#E6E1D6', style: `transform:translate(${CX}px,${CY}px)` }, g);
@@ -131,12 +141,10 @@ const H = { who: 0, w: 4, s: 2 };
   function val(i) { const w = RACES[i][3]; if (w === -2) return 0; if (H.who === 0) return avg(i, H.w, H.s); if (H.who <= 7) return v(i, H.who - 1, H.w, H.s); if (H.who === 8) return mkt(i, H.w); return w < 0 ? null : w; }  // -2: CA-40, two Republicans, so the seat is R in every view (its series is P(Calvert), not P(Dem))
   function render() {
     const vals = {}; house.forEach(i => vals[i] = val(i));
-    const order = house.slice().sort((a, b) => ((vals[b] ?? .5) - (vals[a] ?? .5)) || (stable[b] - stable[a]));
     let d = 0, r = 0, e = 0;
-    order.forEach((i, k) => {
+    fixed.forEach((i, k) => {
       const s = seats[k], p = vals[i];
       dots[i].style.transform = `translate(${s.x}px, ${s.y}px)`;
-      dots[i].style.transitionDelay = (Math.abs(k - 217) * 0.6) + 'ms';
       dots[i].setAttribute('fill', H.who === 9 ? (p == null ? '#CBC5B8' : p ? '#1C48B0' : '#C21F36') : pcol(p));
       if (p == null || Math.abs(p - .5) < 1e-9) e++; else if (p > .5) d++; else r++;
     });
