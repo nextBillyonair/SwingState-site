@@ -25,7 +25,7 @@ function officeName(i) { const o = RACES[i][1]; return o === 'house' ? 'U.S. Hou
 function wonTxt(i) { const w = RACES[i][3]; return w === 1 ? 'Democrat won' : w === 0 ? 'Republican won' : w === -2 ? (RACES[i][4] || 'Same-party race · not scored') : 'Not called yet'; }
 const P = p => Math.round(p * 100);
 // axis labels for races off the party axis (site.json races[i][5] = [YES-side label, NO-side label, probability phrase])
-function AX(i) { const r = i == null ? null : RACES[i]; return r && r[5] ? r[5] : ['D', 'R', 'democrat wins']; }
+function AX(i) { const r = i == null ? null : RACES[i]; return r && r[5] ? r[5] : ['D', 'R', 'Democrat wins']; }
 function lean(p, i) { if (p == null) return '—'; const k = P(p), a = AX(i); if (k === 50) return 'Even'; return k > 50 ? a[0] + ' ' + k : a[1] + ' ' + (100 - k); }
 
 // colour, Dem = 1

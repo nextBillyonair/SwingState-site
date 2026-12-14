@@ -353,11 +353,11 @@ footer .plate{font-size:40px}
 
 <div class="lead"><div class="wrap">
   <div>
-    <h1>We analyzed the forecast of seven models on the 2026 midterms for weeks leading upto the election.</h1>
-    <p class="dek">Once a week for five weeks, every LLM gave us probabilties before searching, 
-      after searching, and once more after seeing the market price on 
-      <a href="https://polymarket.us/midterms" target="_blank">Polymarket</a>. <b>We got insight into their 
-      thinking process, biases, decisions, sources, and compared them against popular polls</b>.</p>
+    <h1>We analyzed the forecasts of seven models on the 2026 midterms for the weeks leading up to the election.</h1>
+    <p class="dek">Once a week for five weeks, every LLM gave us probabilities before searching, 
+      after searching and once more after seeing the market price on 
+      <a href="https://polymarket.us/midterms" target="_blank">Polymarket</a>. <b>We looked at their 
+      reasoning, biases, decisions and sources, and compared them against popular polls</b>.</p>
     <div class="byline">
   <a href="https://www.anthropic.com/claude" target="_blank">
     <img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=64" alt="Anthropic">
@@ -405,7 +405,7 @@ footer .plate{font-size:40px}
 <main class="wrap">
 
 <section class="s" id="leaders">
-  <div class="shead"><div><h2>Leaderboard</h2><p>Measures Brier Score * 100. Lower score is more accurate.</p></div><div class="aside">Click each tile for detailed information</div></div>
+  <div class="shead"><div><h2>Leaderboard</h2><p>Brier score, times 100. Lower is more accurate.</p></div><div class="aside">Click each tile for detailed information</div></div>
   <div class="ctl">
     <div class="g"><span class="gl">Week</span><div class="seg" id="lb-week"></div></div>
   </div>
@@ -532,7 +532,7 @@ footer .plate{font-size:40px}
 </section>
 
 <section class="s" id="yesno">
-  <div class="shead"><div><h2>Yes plus no</h2><p>Before any search, each contract was asked twice: will it happen, and will it not. The two answers should add to 100.</p></div><div class="aside">Click each tile for detailed information</div></div>
+  <div class="shead"><div><h2>Yes + No</h2><p>Before any search, each contract was asked twice: will it happen, and will it not. The two answers should add to 100.</p></div><div class="aside">Click each tile for detailed information</div></div>
   <div class="fig" style="padding:14px"><svg id="coh" viewBox="0 0 1000 500"></svg></div>
 </section>
 
@@ -550,7 +550,7 @@ footer .plate{font-size:40px}
   <div class="shead"><div><h2>Authors</h2><p><sup>*</sup>Equal advising.</p></div><div class="aside"></div></div>
   <div class="team">
     <div class="pc"><div class="mono-av">WW</div><div class="bd"><h3>William Watson</h3><div class="af">Carnegie Mellon University</div></div></div>
-    <div class="pc"><div class="mono-av">NC</div><div class="bd"><h3>Nicole Cho</h3><div class="af">Johns Hopkins University</div></div></div>
+    <div class="pc"><div class="mono-av">NC</div><div class="bd"><h3>Nicole Cho</h3><div class="af">Independent</div></div></div>
     <div class="pc"><div class="mono-av">CH</div><div class="bd"><h3>Chip Huyen</h3><div class="af">Independent</div></div></div>
     <div class="pc"><div class="mono-av">BJ</div><div class="bd"><h3>Brian Jabarian<sup>*</sup></h3><div class="af">Carnegie Mellon University</div></div></div>
     <div class="pc"><div class="mono-av">NM</div><div class="bd"><h3>Niloofar Mireshghallah<sup>*</sup></h3><div class="af">Carnegie Mellon University</div></div></div>
@@ -611,7 +611,7 @@ function officeName(i) { const o = RACES[i][1]; return o === 'house' ? 'U.S. Hou
 function wonTxt(i) { const w = RACES[i][3]; return w === 1 ? 'Democrat won' : w === 0 ? 'Republican won' : w === -2 ? (RACES[i][4] || 'Same-party race · not scored') : 'Not called yet'; }
 const P = p => Math.round(p * 100);
 // axis labels for races off the party axis (site.json races[i][5] = [YES-side label, NO-side label, probability phrase])
-function AX(i) { const r = i == null ? null : RACES[i]; return r && r[5] ? r[5] : ['D', 'R', 'democrat wins']; }
+function AX(i) { const r = i == null ? null : RACES[i]; return r && r[5] ? r[5] : ['D', 'R', 'Democrat wins']; }
 function lean(p, i) { if (p == null) return '—'; const k = P(p), a = AX(i); if (k === 50) return 'Even'; return k > 50 ? a[0] + ' ' + k : a[1] + ' ' + (100 - k); }
 
 // colour, Dem = 1
